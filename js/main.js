@@ -8,7 +8,7 @@
   if (cfg.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cfg.email)) link('mailto:' + cfg.email, 'Email me →')
   if (cfg.linkedin && /^https:\/\//.test(cfg.linkedin)) { var a = document.createElement('a'); a.className = 'btn o'; a.href = cfg.linkedin; a.rel = 'noopener noreferrer'; a.target = '_blank'; a.textContent = 'LinkedIn'; box.appendChild(a); any = true }
   if (!any) { var d = document.createElement('div'); d.className = 'soon'; d.textContent = 'Contact details coming soon.'; box.appendChild(d) }
-  if (cfg.location) document.getElementById('loc').textContent = cfg.location
+  if (cfg.location) document.getElementById('loc').textContent = 'Location: ' + cfg.location + (/remote/i.test(cfg.location) ? ' · available for remote work' : '')
   // mobile menu
   var nav = document.getElementById('nav'), menu = document.getElementById('menu')
   menu.addEventListener('click', function () { var o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o ? 'true' : 'false') })
